@@ -1,0 +1,22 @@
+{
+  "title": "Uniform spanning trees of expanders and complete graphs versus nonnegative probabilistic circuits",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Blaschke, Chris",
+      "affiliation": "Ax0s"
+    }
+  ],
+  "description": "<p>We show that approximating a uniform spanning tree to any fixed total variation error below one requires exponential size in the number of vertices for smooth, decomposable probabilistic circuits with nonnegative weights and leaves reading at most two thirds of the edge indicators. This holds on every family of 2-connected simple graphs of bounded degree and uniformly positive edge expansion, and on complete graphs. Determinism is not required. The generating polynomial, by contrast, has polynomial-size circuits with subtraction. We also give bounds for dense graphs, uniform matroid bases and restricted circuits with signed weights.</p><p>Preprint (PDF and LaTeX source) under CC BY 4.0; verification code under the MIT License.</p>",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "probabilistic circuits",
+    "uniform spanning tree",
+    "expanders",
+    "lower bounds",
+    "monotone circuits",
+    "matroids",
+    "complete graph"
+  ]
+}

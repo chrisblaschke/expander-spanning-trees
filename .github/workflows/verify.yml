@@ -1,0 +1,17 @@
+name: Verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 9 5 * *'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  verify:
+    uses: chrisblaschke/research/.github/workflows/verify.yml@main
+    with:
+      apt: 'g++'
+      python: '3.12'
+      timeout: 30

@@ -1,61 +1,67 @@
 # Uniform spanning trees of expanders and complete graphs versus nonnegative probabilistic circuits
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23934515.svg)](https://doi.org/10.5281/zenodo.23934515)
+Chris Blaschke (Ax0s) · Preprint, not peer reviewed · [Paper (PDF)](paper/expander-spanning-trees.pdf) · [All versions on Zenodo](https://doi.org/10.5281/zenodo.23934515) · [All our research](https://github.com/chrisblaschke/research)
 
-Chris Blaschke (Ax0s). Version 2, November 4, 2026. Preprint, not peer reviewed. [Read the paper (PDF).](paper/expander-spanning-trees.pdf)
+Pick a spanning tree uniformly at random: keep just enough edges to connect every vertex without forming a cycle. How large a circuit does it take to describe the probabilities of all the possible outcomes?
 
-The uniform spanning tree of a graph is easy in one sense: by the matrix-tree theorem it has a polynomial-size generating circuit, and every marginal is a ratio of determinants. Those circuits use subtraction. This paper shows that on every 2-connected bounded-degree expander, and on the complete graph, nonnegative probabilistic circuits cannot approximate it at all unless they are exponentially large, even at constant total-variation error and without assuming determinism.
+On complete graphs and on bounded-degree expanders that stay connected after any one vertex is removed, the circuit size grows exponentially in the number of vertices, even at fixed total variation error below one. The circuits use nonnegative weights. They add functions of the same edges and multiply functions of disjoint sets of edges. Each input can read at most two thirds of the edges. It does not make individual probabilities hard to compute: determinants give an efficient way to find them.
 
 ## Results
 
-Let $G$ be a 2-connected graph with $N$ vertices, $M$ edges, maximum degree at most $D$ and edge expansion at least $h>0$, and let $P$ be its uniform spanning tree on the $M$ edge indicators.
+Use one binary variable for each of the $M$ edges of a simple graph on $N$ vertices. Let $P$ be the uniform spanning-tree distribution. The probabilistic circuit $C$ has nonnegative weights and leaves that each read at most $2M/3$ variables. Children of a sum read the same variables (smoothness); children of a product read disjoint variables (decomposability). Size counts nodes plus wires. The normalized output is within total variation $\varepsilon<1$ of $P$. Determinism is not required.
 
-- **Main theorem (Theorem 1.1).** A smooth decomposable probabilistic circuit with nonnegative weights and leaves of arity at most $2M/3$ whose distribution is within total variation $\varepsilon<1$ of $P$ has size at least $(1-\varepsilon)^2e^{cN}$, with explicit $c=c(D,h)>0$, polynomial in $h$ for fixed $D$. No girth condition: it covers random $d$-regular graphs (with high probability) and the Lubotzky–Phillips–Sarnak Ramanujan graphs. A spectral constant gives $c\ge8\cdot10^{-8}$ for 6-regular Ramanujan graphs.
-- **Separation (Corollary 1.2).** Since $M=\Theta(N)$, the optimal size is $2^{\Theta(M)}$ at every fixed error below one, while $P$ has polynomial-size determinant circuits with subtraction. Exact-support versions hold for circuits and monotone arithmetic circuits.
-- **Prisms, squares and the grid (Corollary 1.3, Section 8).** A local cycle-bit argument gives much better constants for prisms and squares of expanders (about $3\cdot10^{-7}$ for a cubic example) and $e^{\Omega(L)}$ for the $L\times L$ grid.
-- **Complete and dense graphs (Section 5).** For $K_n$, size at least $(1-\varepsilon)^2e^{n/146}/(e^3\sqrt n)$ at every TV error $\varepsilon<1$, and the optimal size is $2^{\Theta(n)}$. Graphs with spectral gap at least $\kappa n$ get $2^{\Omega(n)}$; two cliques joined by a perfect matching show minimum degree $n/2$ is not enough for the method.
-- **Matroids (Section 9).** The cycle-bit and vertex-bit arguments are the circuit and cocircuit cases of one argument for uniform bases of matroids: a local form for every matroid, a global form for balanced matroids, and $2^{\Omega(n)}$ bounds for binary matroids that are neither graphic nor cographic.
-- **Does subtraction help? (Section 10).** Structured-decomposable circuits with subtraction need $2^{\Omega(N)}$ on every 2-connected bounded-degree expander, without smoothness, at error $\varepsilon<\tfrac12$, and at every $\varepsilon<1$ when the output sums to one. Normalized squares of structured circuits satisfy the same lower-bound expression as nonnegative circuits. For unstructured circuits: support-exact bounds for bounded product-depth, formulas, and sums of structured circuits.
-- **Limits (Section 11).** When balanced splits can work at all (blocks), what star bits can and cannot certify, matroid limits, and spanning forests.
+- **Expanders (Theorem 1.1, Corollary 1.2).** Suppose the graph is 2-connected, has maximum degree at most $D$ and has edge expansion at least $h>0$: every vertex set of size at most $N/2$ has at least $h$ outgoing edges per vertex on average. Then
+
+  $$
+  \lvert C\rvert\ge (1-\varepsilon)^2 e^{cN},\qquad c=\frac{\min(h,1)^{5D+4}}{(D+1)^{4(D+1)}e^{10(D+1)}}.
+  $$
+
+  For fixed $D,h,\varepsilon$, optimal size is $2^{\Theta(M)}$. There is no girth condition. Examples include random regular graphs of fixed degree at least three with high probability, and the Lubotzky–Phillips–Sarnak graphs. A spectral bound gives $c\ge 8\cdot10^{-8}$ for 6-regular Ramanujan graphs.
+- **Short cycles (Corollary 1.3, §8).** Prisms and squares of bounded-degree expanders admit better constants: $c\ge 3\cdot10^{-7}$ for the prism over a cubic graph of edge expansion at least $1/5$. On the $L\times L$ grid, the bound is $(1-\varepsilon)^2 e^{L/2^{17}}$. Section 8 also gives exponential bounds for exact spanning-tree support on expanders, including for binary monotone arithmetic circuits.
+- **Complete and dense graphs (§5).** On $K_N$ for $N\ge3$, size is at least $(1-\varepsilon)^2e^{N/146}/(e^3\sqrt N)$, and optimal size is $2^{\Theta(N)}$ for fixed error. For fixed error, a second-smallest Laplacian eigenvalue of at least $\kappa N$ for fixed $\kappa>0$ suffices for $2^{\Omega(N)}$. Two cliques joined by a perfect matching show why minimum degree $N/2$ alone does not suffice for this argument.
+- **Matroids (§9).** The two proofs extend to uniform bases via local bounds for all matroids and a global bound for balanced matroids. Attaching Fano planes to linked expanders gives an exponential bound for a family of binary matroids that are neither graphic nor cographic.
+- **Subtraction (§10).** On the expanders of Theorem 1.1, signed circuits following one binary tree of variable splits still need $2^{\Omega(N)}$ size at fixed half-$\ell_1$ error below $1/2$, or below $1$ if the output sums to one. This covers structured circuits with blocks of at most $2M/3$ edges and, without smoothness, circuits aligned with a tree of individual edges. Normalized squares of structured amplitudes satisfy the nonnegative bound. Section 10 also gives restricted results for formulas, bounded product-depth and sums of structured circuits.
 
 ## What this paper does not claim
 
-- The information-theoretic tools are known: the adaptive chain rule is a case of an exercise in Polyanskiy and Wu, and the optimized affinity as a matrix norm is due to Lapidoth and Pfister. The circuit reduction is from [our dimer paper](https://github.com/chrisblaschke/square-grid-dimers). Several elementary lemmas may be known; the paper says which.
-- Exponential exact lower bounds for the spanning-tree polynomial and the uniform spanning tree of the complete graph were known before (Jerrum–Snir, Martens–Medabalimi, Jukna–Seiwert, Chattopadhyay et al. for directed expanders). The literature search was targeted, not exhaustive; the border-complexity literature was not checked.
-- The constants are tiny, so the bounds only bite for very large graphs. Some unstructured-signed constants are astronomically small, and asymptotic only.
-- General decomposable circuits with subtraction are open; for exact representation the question is equivalent to the syntactically multilinear complexity of the spanning-tree polynomial. Expanders with $h\to0$ (beyond the grid) and the conjectured $1/\mathrm{poly}(D,1/h)$ constant are open.
+- This is not a lower bound on computing a marginal probability. Two determinants suffice. Without the leaf restriction, a single leaf can store the entire distribution.
+- Exact lower bounds on complete graphs predate this paper (§12). The balanced-split reduction builds on [the square-grid dimer paper](https://github.com/chrisblaschke/square-grid-dimers). The distinction here is the allowance for fixed error, even without determinism.
+- The constants can be very small. The paper does not prove a uniform rate as expansion vanishes, a rate inverse-polynomial in both $D$ and $1/h$, or a general exponential bound for signed decomposable circuits without a common tree. For exact representation with smooth sums and indicator leaves, the latter model corresponds up to polynomial overhead to syntactically multilinear circuits for the spanning-tree polynomial (§10).
+
+[Research notes](research-notes/r3/) preserve the November 4, 2026 drafts and AI-assisted internal reviews. Their references to future work and unpublished scripts are historical. Use the paper for the statements and constants.
 
 ## Verify
 
-The checks in `verify/` test the lemmas, chains and constants on small and medium graphs, in exact arithmetic where possible. None of the proofs depends on them. From the repository root, with `g++` and `uv` installed:
+From the repository root with Bash, `g++` and [uv](https://docs.astral.sh/uv/) installed:
 
 ```sh
 bash verify/run_all.sh
 ```
 
-It takes about four minutes, stops at the first failure and ends with `ALL CHECKS PASSED`. Saved output is in `verify/out/`. Appendix A of the paper says what each script checks.
+Allow about four minutes. The script compiles the tree enumerator, runs the Python checks and refreshes [saved output](verify/out/). It stops on failure and ends a successful run with `ALL CHECKS PASSED`. The checks cover finite examples, inequalities and constants, using exact, interval and floating-point arithmetic (Appendix A). They do not prove the general results.
 
-To compile the paper with Tectonic:
+## Build the paper
+
+With [Tectonic](https://tectonic-typesetting.github.io/) installed, from the repository root:
 
 ```sh
 cd paper
 tectonic expander-spanning-trees.tex
 ```
 
-## Research notes
-
-`research-notes/` holds the working notes and their AI-assisted internal reviews from which version 2 was assembled, kept as a dated record. The paper is the reviewed, final form; where they differ, the paper wins.
-
 ## Versions
 
-- v2.0.1 (November 17, 2026): links updated to the current GitHub account; no change to the mathematics.
-- v2.0 (November 4, 2026): every 2-connected bounded-degree expander, complete and dense graphs, matroids, signed circuits.
-- v1.0 (November 3, 2026): expander prisms and squares.
+- v2.0.1 · 2026-11-18 · [10.5281/zenodo.24328535](https://doi.org/10.5281/zenodo.24328535) · Updated GitHub links; no mathematical changes.
+- v2.0 · 2026-11-04 · [10.5281/zenodo.23959688](https://doi.org/10.5281/zenodo.23959688) · Extended the result to all 2-connected bounded-degree expanders, complete and dense graphs; added matroids and signed circuits.
+- v1.0.1 · 2026-11-04 · [10.5281/zenodo.23934516](https://doi.org/10.5281/zenodo.23934516) · Archived the original prism and square results without changes.
+- v1.0 · 2026-11-03 · [Original GitHub release](https://github.com/chrisblaschke/expander-spanning-trees/releases/tag/v1.0) · No separate DOI; archived as v1.0.1.
 
 ## Cite
 
-See `CITATION.cff`.
+Use [CITATION.cff](CITATION.cff) for the latest release or the DOI above for the version you used.
 
-## License
+## License and AI disclosure
 
-Paper text: CC BY 4.0. Code: MIT (see `LICENSE`).
+Paper: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code: [MIT](LICENSE).
+
+AI systems contributed to the research, developed proofs, wrote code and drafted the manuscript. No human expert has reviewed the paper. Chris Blaschke takes full responsibility.

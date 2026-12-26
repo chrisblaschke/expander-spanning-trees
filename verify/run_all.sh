@@ -4,6 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p out
+unset PYTHONOPTIMIZE
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 g++ -O2 -o enum_trees enum_trees.cpp
 uv run --no-project -q constants.py            | tee out/constants.txt
